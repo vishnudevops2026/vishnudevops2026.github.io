@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Vishnu · Senior DevOps Engineer | Web Resume</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #e9eef3 0%, #dce3ec 100%);
+      font-family: 'Inter', sans-serif;
+      color: #1e2a3e;
+      line-height: 1.45;
+      padding: 2rem 1.5rem;
+    }
+
+    /* main card container */
+    .resume-card {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* two column layout */
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 34% 66%;
+    }
+
+    /* ========== LEFT PANEL (DARK / TECH ACCENT) ========== */
+    .left-panel {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 2rem 1.8rem;
+      height: 100%;
+    }
+
+    .profile h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff, #a5f3fc);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.4rem;
+    }
+
+    .profile .title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #94a3b8;
+      border-left: 3px solid #2dd4bf;
+      padding-left: 0.75rem;
+      margin: 0.5rem 0 1.2rem 0;
+    }
+
+    .contact-info {
+      margin: 1.8rem 0 2rem 0;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 1.5rem;
+      padding: 1.2rem 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      word-break: break-word;
+    }
+
+    .contact-item i {
+      width: 1.6rem;
+      font-size: 1.1rem;
+      color: #2dd4bf;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #cbd5e1;
+      margin: 2rem 0 1rem 0;
+      border-bottom: 2px solid rgba(45, 212, 191, 0.4);
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    /* skills / tools cloud */
+    .tools-badge {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .badge {
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #ccfbf1;
+      transition: 0.2s;
+    }
+
+    .badge i {
+      margin-right: 6px;
+      font-size: 0.75rem;
+      color: #2dd4bf;
+    }
+
+    .cloud-icons {
+      margin-top: 1rem;
+    }
+
+    /* ========== RIGHT PANEL ========== */
+    .right-panel {
+      background: #ffffff;
+      padding: 2rem 2.2rem;
+    }
+
+    .right-section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 1.5rem 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-left: 4px solid #2dd4bf;
+      padding-left: 0.9rem;
+    }
+
+    .right-section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .experience-item, .project-item {
+      margin-bottom: 1.8rem;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+
+    .exp-role {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .exp-company {
+      font-weight: 600;
+      color: #2dd4bf;
+      background: #e6fffa;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+    }
+
+    .exp-date {
+      font-size: 0.75rem;
+      color: #5b6e8c;
+      font-weight: 500;
+    }
+
+    .exp-desc {
+      font-size: 0.9rem;
+      color: #334155;
+      margin-top: 0.5rem;
+      padding-left: 0.5rem;
+      border-left: 2px solid #cbd5e1;
+    }
+
+    .project-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #0f172a;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.6rem 0 0.4rem;
+    }
+
+    .tech-tag {
+      background: #f1f5f9;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e293b;
+      letter-spacing: 0.3px;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: #334155;
+      margin-top: 0.5rem;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: 0;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    /* responsive */
+    @media (max-width: 850px) {
+      .resume-grid {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 1rem;
+      }
+      .left-panel {
+        padding: 1.8rem;
+      }
+    }
+
+    /* certifications / extra */
+    .cert-list {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+    .cert-list li {
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .cert-list li i {
+      color: #2dd4bf;
+      width: 1.2rem;
+    }
+
+    .btn-cv {
+      display: inline-block;
+      background: rgba(45, 212, 191, 0.2);
+      border-radius: 40px;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      text-align: center;
+      width: 100%;
+      border: 1px solid #2dd4bf;
+      color: #ccfbf1;
+      transition: 0.2s;
+    }
+    .btn-cv:hover {
+      background: #2dd4bf;
+      color: #0f172a;
+      cursor: default;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #5b6e8c;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+<div class="resume-card">
+  <div class="resume-grid">
+    <!-- LEFT COLUMN: Profile + Contact + Core Tools + Cloud -->
+    <div class="left-panel">
+      <div class="profile">
+        <h1>Vishnu</h1>
+        <div class="title">Senior DevOps Engineer · Cloud & Automation Architect</div>
+        <p style="font-size: 0.85rem; margin-top: 0.2rem; color: #b9c7d9;">5+ years of expertise in CI/CD pipelines, Infrastructure as Code (IaC), multi-cloud strategies & developer tooling.</p>
+      </div>
+
+      <div class="contact-info">
+        <div class="contact-item"><i class="fas fa-mobile-alt"></i> <span>+91 78945 631</span></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i> <span>vishnu@gmail.com</span></div>
+        <div class="contact-item"><i class="fab fa-linkedin"></i> <span>/in/vishnu-devops</span></div>
+        <div class="contact-item"><i class="fab fa-github"></i> <span>github.com/vishnu-iac</span></div>
+      </div>
+
+      <div>
+        <div class="section-title"><i class="fas fa-cogs" style="margin-right: 8px;"></i> CORE COMPETENCIES</div>
+        <div class="tools-badge">
+          <span class="badge"><i class="fas fa-code-branch"></i> CI/CD</span>
+          <span class="badge"><i class="fas fa-infinity"></i> GitOps</span>
+          <span class="badge"><i class="fas fa-cloud-upload-alt"></i> IAC</span>
+          <span class="badge"><i class="fab fa-docker"></i> Docker</span>
+          <span class="badge"><i class="fas fa-cubes"></i> Kubernetes</span>
+          <span class="badge"><i class="fas fa-chart-line"></i> Observability</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title"><i class="fas fa-toolbox"></i> TOOLS & TECHNOLOGIES</div>
+        <div class="tools-badge">
+          <span class="badge"><i class="fab fa-jenkins"></i> Jenkins</span>
+          <span class="badge"><i class="fab fa-gitlab"></i> GitLab CI</span>
+          <span class="badge"><i class="fas fa-code"></i> GitHub Actions</span>
+          <span class="badge"><i class="fas fa-terminal"></i> Terraform</span>
+          <span class="badge"><i class="fas fa-project-diagram"></i> Ansible</span>
+          <span class="badge"><i class="fas fa-chart-simple"></i> Prometheus</span>
+          <span class="badge"><i class="fas fa-eye"></i> Grafana</span>
+          <span class="badge"><i class="fas fa-stream"></i> ELK Stack</span>
+          <span class="badge"><i class="fab fa-aws"></i> AWS (EKS/EC2)</span>
+          <span class="badge"><i class="fab fa-microsoft"></i> Azure DevOps</span>
+          <span class="badge"><i class="fas fa-code"></i> Python/Bash</span>
+          <span class="badge"><i class="fas fa-box"></i> Helm</span>
+          <span class="badge"><i class="fas fa-shield-alt"></i> Vault</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title"><i class="fas fa-cloud"></i> CLOUD & IAC</div>
+        <div class="tools-badge cloud-icons">
+          <span class="badge"><i class="fab fa-aws"></i> AWS (ECS, Lambda, S3)</span>
+          <span class="badge"><i class="fab fa-google"></i> GCP (GKE)</span>
+          <span class="badge"><i class="fab fa-microsoft"></i> Azure ARM</span>
+          <span class="badge"><i class="fas fa-code"></i> Terraform Cloud</span>
+          <span class="badge"><i class="fas fa-network-wired"></i> Crossplane</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title"><i class="fas fa-certificate"></i> CERTIFICATIONS</div>
+        <ul class="cert-list">
+          <li><i class="fab fa-aws"></i> AWS Certified DevOps Engineer – Professional</li>
+          <li><i class="fas fa-cloud"></i> HashiCorp Certified: Terraform Associate</li>
+          <li><i class="fab fa-docker"></i> Certified Kubernetes Administrator (CKA)</li>
+          <li><i class="fas fa-code-branch"></i> Jenkins Certified Engineer</li>
+        </ul>
+      </div>
+
+      <div class="btn-cv">
+        <i class="fas fa-download"></i>  Resume (PDF) — available on request
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Experience + Projects -->
+    <div class="right-panel">
+      <!-- WORK EXPERIENCE section -->
+      <div>
+        <div class="right-section-title"><i class="fas fa-briefcase"></i> Professional Experience</div>
+        
+        <div class="experience-item">
+          <div class="exp-header">
+            <span class="exp-role">Senior DevOps Engineer</span>
+            <span class="exp-company">CloudNative Tech · Bangalore</span>
+            <span class="exp-date">2022 – Present</span>
+          </div>
+          <div class="exp-desc">
+            Design and maintain end-to-end CI/CD pipelines using Jenkins, GitLab CI, and GitHub Actions, reducing deployment time by 40%. Implement Infrastructure as Code (Terraform + Terragrunt) for AWS multi-account architecture, managing 200+ resources. Orchestrated Kubernetes clusters (EKS) with Helm, ArgoCD for GitOps. Introduced observability stack (Prometheus, Grafana, Loki) cutting MTTR by 35%. 
+          </div>
+        </div>
+
+        <div class="experience-item">
+          <div class="exp-header">
+            <span class="exp-role">DevOps & Automation Engineer</span>
+            <span class="exp-company">InnoScale Solutions · Remote</span>
+            <span class="exp-date">2019 – 2022</span>
+          </div>
+          <div class="exp-desc">
+            Built fully automated CI/CD pipelines for microservices (Docker + Jenkins + SonarQube). Managed cloud infrastructure on Azure using ARM templates and Terraform. Integrated security scanning (Trivy, Snyk) into pipelines. Migrated legacy on-prem workloads to AWS with zero downtime. Automated configuration management using Ansible for 150+ nodes. 
+          </div>
+        </div>
+        
+        <div class="experience-item">
+          <div class="exp-header">
+            <span class="exp-role">Junior DevOps / Build & Release</span>
+            <span class="exp-company">Digital Core Ltd · Chennai</span>
+            <span class="exp-date">2017 – 2019</span>
+          </div>
+          <div class="exp-desc">
+            Administered version control (Git/Bitbucket) and release branching strategies. Set up CI/CD with Jenkins pipeline as code, artifact management using JFrog Artifactory. Automated daily backups and routine tasks via shell/Python scripts. Assisted migration to containerized environments using Docker Compose.
+          </div>
+        </div>
+        <hr>
+      </div>
+
+      <!-- PROJECTS SECTION (showcasing DevOps expertise) -->
+      <div>
+        <div class="right-section-title"><i class="fas fa-rocket"></i> Featured DevOps Projects</div>
+        
+        <div class="project-item">
+          <div class="project-title">
+            <span><i class="fas fa-infinity" style="color:#2dd4bf;"></i> GitOps Pipeline with ArgoCD & Crossplane</span>
+            <span style="font-size:0.7rem; background:#f1f5f9; padding:2px 8px; border-radius:20px;">2024</span>
+          </div>
+          <div class="tech-stack">
+            <span class="tech-tag">Kubernetes</span>
+            <span class="tech-tag">ArgoCD</span>
+            <span class="tech-tag">Crossplane</span>
+            <span class="tech-tag">Terraform</span>
+            <span class="tech-tag">GitHub Actions</span>
+          </div>
+          <div class="project-desc">
+            Designed a full GitOps workflow managing infrastructure and application deployments across 3 clusters. Used Crossplane to provision cloud resources via Kubernetes API, and ArgoCD for sync automation. Achieved declarative infrastructure & app delivery with complete auditability. Reduced drift to zero.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-title">
+            <span><i class="fas fa-chart-line"></i> Multi-Cloud Observability Stack</span>
+            <span style="font-size:0.7rem; background:#f1f5f9; padding:2px 8px; border-radius:20px;">2023</span>
+          </div>
+          <div class="tech-stack">
+            <span class="tech-tag">Prometheus</span>
+            <span class="tech-tag">Thanos</span>
+            <span class="tech-tag">Grafana</span>
+            <span class="tech-tag">OpenTelemetry</span>
+            <span class="tech-tag">AWS & GCP</span>
+          </div>
+          <div class="project-desc">
+            Engineered centralized monitoring for hybrid microservices (AWS + GCP). Deployed Prometheus operator with Thanos for long-term storage, visualized dashboards via Grafana. Integrated application tracing with OpenTelemetry collector, reducing troubleshooting time by 60%.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-title">
+            <span><i class="fas fa-code-branch"></i> Serverless CI/CD Framework (AWS + Terraform)</span>
+            <span style="font-size:0.7rem; background:#f1f5f9; padding:2px 8px; border-radius:20px;">2023</span>
+          </div>
+          <div class="tech-stack">
+            <span class="tech-tag">AWS CodePipeline</span>
+            <span class="tech-tag">Lambda</span>
+            <span class="tech-tag">Terraform</span>
+            <span class="tech-tag">API Gateway</span>
+            <span class="tech-tag">Python</span>
+          </div>
+          <div class="project-desc">
+            Built a serverless CI/CD pipeline from scratch using AWS native services, fully provisioned with Terraform modules. Automated build, test, and deploy stages for Node.js/Python microservices. Reduced cost by eliminating always-on build agents.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-title">
+            <span><i class="fas fa-shield-alt"></i> DevSecOps Pipeline Integration</span>
+            <span style="font-size:0.7rem; background:#f1f5f9; padding:2px 8px; border-radius:20px;">2022</span>
+          </div>
+          <div class="tech-stack">
+            <span class="tech-tag">Jenkins</span>
+            <span class="tech-tag">SonarQube</span>
+            <span class="tech-tag">Snyk</span>
+            <span class="tech-tag">Trivy</span>
+            <span class="tech-tag">HashiCorp Vault</span>
+          </div>
+          <div class="project-desc">
+            Enhanced existing CI/CD pipelines with security gates (SAST, DAST, container scanning). Integrated Vault for secrets management and dynamic DB credentials. Achieved compliance with SOC2 and reduced critical vulnerabilities by 70% in production.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-title">
+            <span><i class="fas fa-database"></i> Infrastructure Automation for Data Platform</span>
+            <span style="font-size:0.7rem; background:#f1f5f9; padding:2px 8px; border-radius:20px;">2021-2022</span>
+          </div>
+          <div class="tech-stack">
+            <span class="tech-tag">Terraform</span>
+            <span class="tech-tag">Ansible</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">AWS RDS</span>
+            <span class="tech-tag">Kafka</span>
+          </div>
+          <div class="project-desc">
+            Designed modular Terraform to spin up 3-tier environments (dev/staging/prod) with VPC, EKS, RDS, MSK. Ansible playbooks for configuration drift management. Reduced environment provisioning time from 3 days to under 2 hours.
+          </div>
+        </div>
+
+        <hr>
+
+        <!-- ADDITIONAL ACHIEVEMENTS -->
+        <div class="right-section-title"><i class="fas fa-trophy"></i> Key Achievements</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.5rem;">
+          <span class="tech-tag" style="background:#e6fffa;"><i class="fas fa-chart-simple"></i> 99.9% infra availability</span>
+          <span class="tech-tag" style="background:#e6fffa;"><i class="fas fa-clock"></i> 80% faster deployments</span>
+          <span class="tech-tag" style="background:#e6fffa;"><i class="fas fa-users"></i> Mentored 5 junior engineers</span>
+          <span class="tech-tag" style="background:#e6fffa;"><i class="fas fa-microphone-alt"></i> DevOps Days speaker '23</span>
+        </div>
+        <div style="margin-top: 1.5rem; background: #f8fafc; border-radius: 1.2rem; padding: 1rem;">
+          <p style="font-size:0.85rem; font-weight: 600; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+            <span><i class="fas fa-cicd"></i> CI/CD expert: Jenkins · GitLab CI · GitHub Actions · ArgoCD</span>
+            <span><i class="fas fa-cloud"></i> IAC: Terraform · CloudFormation · Pulumi</span>
+            <span><i class="fas fa-box-open"></i> Container orchestration: K8s, EKS, AKS, Helm</span>
+          </p>
+        </div>
+      </div>
+      <footer style="margin-top: 2rem; text-align: left; border-top: 1px solid #e2e8f0; padding-top: 1rem;">
+        <i class="fas fa-sync-alt"></i> Open to freelance & full-time opportunities · 5+ years driving DevOps excellence
+      </footer>
+    </div>
+  </div>
+</div>
+</body>
+</html>
